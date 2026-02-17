@@ -19,8 +19,65 @@
   }
 }
 
+@font-face {
+  font-family: "MyLegal";
+  src: url("/fonts/MyLegal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  /* font-family: "MyLegal", serif; */
+}
+
+.page {
+  width: 21cm;
+  min-height: 29.7cm;
+  padding: 20mm;
+  box-sizing: border-box;
+  background: white;
+  margin: 10px auto;
+  box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.2);
+  color: #111;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .page,
+  .page * {
+    visibility: visible;
+  }
+  .page {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-shadow: none;
+  }
+  /* Скрыть элементы интерфейса */
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* избегаем разрыва внутри важных блоков */
+.avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* явно разрываем перед заголовком */
+.h1 {
+  page-break-before: always;
 }
